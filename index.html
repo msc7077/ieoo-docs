@@ -3,109 +3,428 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>이어(IEOO) · 올인원 가족·육아 AI 일정 앱</title>
+  <title>이어(IEOO) · 우리 가족의 하루를 하나로 잇다</title>
+  <meta
+    name="description"
+    content="엄마·아빠·아이·육아 메이트가 하나의 가족방에서 일정·시간표·준비물을 함께 챙기는 올인원 가족 AI 캘린더, 이어(IEOO)."
+  />
   <style>
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
+      --soft: #f4f4f5;
       --text: #111827;
       --sub: #4b5563;
+      --muted: #6b7280;
       --border: #e5e7eb;
+      --primary: #111111;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 40px 16px 64px;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      line-height: 1.7;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
-    .card {
-      max-width: 640px;
+    .wrap {
+      max-width: 820px;
       margin: 0 auto;
+      padding: 36px 18px 72px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--sub);
+      text-decoration: none;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 36px 28px;
+      border-radius: 28px;
+      padding: 44px 32px;
+      margin-bottom: 20px;
     }
-    .badge {
+    .pill {
       display: inline-block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      background: #111111;
+      letter-spacing: 0.02em;
+      background: var(--primary);
       color: #ffffff;
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 26px;
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 5vw, 36px);
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      color: var(--text);
     }
-    p {
-      margin: 0 0 18px;
-      font-size: 15px;
-      color: var(--sub);
-    }
-    ul {
+    .hero p {
       margin: 0 0 24px;
-      padding-left: 20px;
+      font-size: 15.5px;
       color: var(--sub);
-      font-size: 14.5px;
+      max-width: 620px;
     }
-    li { margin-bottom: 6px; }
-    .links {
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--text);
+    }
+    .tag.blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag.violet {
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 24px;
     }
     .btn {
       display: inline-block;
-      padding: 11px 18px;
-      border-radius: 12px;
+      padding: 12px 20px;
+      border-radius: 13px;
       text-decoration: none;
       font-size: 14px;
       font-weight: 700;
-      background: #111111;
+      background: var(--primary);
       color: #ffffff;
+      transition: opacity 0.15s ease;
     }
+    .btn:hover { opacity: 0.88; }
     .btn-outline {
       background: #ffffff;
-      color: #111111;
+      color: var(--primary);
       border: 1px solid var(--border);
     }
+
+    /* Section cards */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 30px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    .section h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+    }
+    .story p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--sub);
+    }
+    .story p:last-child {
+      margin-bottom: 0;
+    }
+    .quote-box {
+      margin: 20px 0;
+      padding: 18px 20px;
+      border-left: 3px solid var(--primary);
+      background: #fafafa;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Goals & Features Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .mini-card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+    }
+    .mini-card .num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--sub);
+      line-height: 1.65;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--sub);
+      line-height: 1.65;
+    }
+
+    /* Trust list */
+    .trust-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+    }
+    .trust-list li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--sub);
+    }
+    .trust-list li strong {
+      color: var(--text);
+    }
+
     footer {
       margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      text-align: center;
       font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    footer a {
       color: var(--sub);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 560px) {
+      .hero, .section { padding: 26px 20px; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">IEOO · 이어</span>
-    <h1>우리 가족 일정을 하나로 잇다</h1>
-    <p>
-      이어(IEOO)는 엄마·아빠·아이·육아 메이트가 하나의 가족방에서 일정·시간표·준비물을 함께 챙기는 올인원 가족 AI 캘린더 앱입니다.
-    </p>
-    <ul>
-      <li>알림장 사진·카톡 공지·음성으로 1초 만에 AI 자동 일정 및 준비물 등록</li>
-      <li>엄마·아빠·아이·가족 전체 컬러 구분 및 <strong>부부만 보기</strong> 프라이버시 지원</li>
-      <li>픽업·준비물 <strong>내가 맡을게</strong> 원탭 바통 터치 실시간 푸시 알림</li>
-    </ul>
-    <div class="links">
-      <a class="btn" href="./privacy.html">개인정보처리방침 보기</a>
-      <a class="btn btn-outline" href="mailto:ieoo.support@gmail.com">문의하기</a>
-    </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="./">IEOO · 이어</a>
+      <div class="nav-links">
+        <a href="#story">만든 이유</a>
+        <a href="#goals">목표</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <span class="pill">올인원 가족 · 육아 AI 캘린더</span>
+      <h1>우리 가족의 하루를,<br />하나로 잇다</h1>
+      <p>
+        학교 알림장, 학원 카톡 공지, 아이 주간 시간표, 그리고 엄마·아빠의 연차와 약속까지.
+        여기저기 흩어져 있던 우리 집의 모든 시간을 한 곳에 이어주는 가족 일정 앱, <strong>이어(IEOO)</strong>입니다.
+      </p>
+      <div class="hero-tags">
+        <span class="tag blue">사진 · 카톡 · 음성 1초 AI 등록</span>
+        <span class="tag violet">🔒 부부만 보기 프라이버시</span>
+        <span class="tag">내가 맡을게 ✓ 바통 터치</span>
+        <span class="tag">오늘 브리핑 홈 위젯</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="./privacy.html">개인정보처리방침 보기</a>
+        <a class="btn btn-outline" href="mailto:ieoo.support@gmail.com">문의 및 피드백 보내기</a>
+      </div>
+    </header>
+
+    <!-- Story -->
+    <section id="story" class="section story">
+      <div class="eyebrow">WHY WE BUILT IEOO</div>
+      <h2>이어(IEOO)를 만든 이유</h2>
+      <p>
+        아이가 어린이집과 학교, 학원을 다니기 시작하면서 부모의 하루는 수많은 알림 속에서 흘러갑니다.
+        학교 알림장 앱, 학원 공지 카톡방, 가방 속에서 뒤늦게 발견하는 가정통신문,
+        그리고 엄마와 아빠가 따로 쓰고 있는 각자의 캘린더까지.
+      </p>
+      <div class="quote-box">
+        “내일 준비물이 뭐였더라?”<br />
+        “오늘 태권도 픽업은 누가 가기로 했지?”<br />
+        “금요일에 아빠 연차인데, 엄마 저녁 약속이랑 겹치네…”
+      </div>
+      <p>
+        정작 한 지붕 아래 사는 가족인데, 아이 일정은 아이 앱에, 부부 일정은 각자의 캘린더에,
+        준비물은 카톡 대화창 어딘가에 흩어져 있었습니다.
+        결국 늘 누군가 한 사람이 머릿속으로 모든 일정을 기억하고, 밤늦게 “내일 이거 챙겨야 해”라고
+        다시 전달해야만 하루가 돌아가는 구조였습니다.
+      </p>
+      <p>
+        <strong>이어(IEOO)</strong>는 바로 그 작은 피로에서 시작했습니다.
+        누군가 혼자 모든 짐을 떠안지 않아도 되는 가족,
+        엄마·아빠·아이, 그리고 함께 아이를 돌봐주는 조부모님과 육아 메이트까지
+        <strong>서로의 시간과 마음이 자연스럽게 이어지는 공간</strong>을 만들고 싶었습니다.
+      </p>
+    </section>
+
+    <!-- Goals -->
+    <section id="goals" class="section">
+      <div class="eyebrow">OUR MISSION</div>
+      <h2>이어(IEOO)가 지켜나갈 3가지 목표</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <span class="num">목표 01</span>
+          <h3>적는 수고를 없애는 것</h3>
+          <p>
+            바쁜 하루에 날짜와 준비물을 일일이 타이핑하지 마세요.
+            알림장 사진 한 장, 카톡 공유 한 번, 짧은 음성 한 마디면 AI가 날짜·시간·준비물까지 알아서 정리합니다.
+          </p>
+        </div>
+        <div class="mini-card">
+          <span class="num">목표 02</span>
+          <h3>함께 쓰되, 선은 지키는 것</h3>
+          <p>
+            아이 일정과 부부의 연차·약속·가족 행사를 하나의 캘린더로 합쳤습니다.
+            대신 부부만의 일정은 <strong>🔒 부부만 보기</strong>로 육아 메이트와 깔끔하게 분리해 마음 편히 씁니다.
+          </p>
+        </div>
+        <div class="mini-card">
+          <span class="num">목표 03</span>
+          <h3>말하지 않아도 손발이 맞는 것</h3>
+          <p>
+            준비물과 픽업 앞에서 누가 챙길지 눈치 보지 않도록 <strong>[내가 맡을게 ✓]</strong> 원탭으로
+            실시간 바통을 넘기고, 홈 화면 위젯으로 오늘 우리 집 하루를 한눈에 확인합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <div class="eyebrow">KEY FEATURES</div>
+      <h2>가족의 하루를 바꾸는 핵심 기능</h2>
+      <div class="grid-2">
+        <div class="feature-card">
+          <h3>📅 올인원 가족 타임라인 · 달력 · 주간 시간표</h3>
+          <p>
+            가족 전체·엄마·아빠·아이별 컬러 배지로 하루 일정을 한눈에 보고,
+            아이별 학교·방과후·학원·셔틀 주간 시간표도 스와이프로 깔끔하게 확인합니다.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>✨ 사진 · 카톡 공유 · 음성 1초 AI 등록</h3>
+          <p>
+            복잡한 알림장이나 학원 공지, 여행 예약 화면을 올리면 AI가 다중 일정과 준비물을 빠짐없이 추출합니다.
+            안드로이드에서는 카톡·문자에서 <strong>[공유하기 → 이어(IEOO)]</strong>로 바로 등록할 수 있습니다.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>🤝 원탭 바통 터치 & 실시간 푸시</h3>
+          <p>
+            픽업·준비물 카드에서 [내가 맡을게]를 누르면 담당자가 지정되고 가족에게 즉시 알림이 울립니다.
+            완료 체크까지 실시간으로 공유되어 중복 준비나 누락을 막아줍니다.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>📱 앱을 열지 않아도 보이는 홈 화면 위젯</h3>
+          <p>
+            안드로이드 홈 화면에 오늘 우리 집 브리핑 위젯을 올려두면,
+            바쁜 아침에도 앱을 켜지 않고 오늘 일정과 챙길 준비물을 바로 확인할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Trust -->
+    <section class="section">
+      <div class="eyebrow">PRIVACY FIRST</div>
+      <h2>가족의 소중한 기록, 안전하게 지킵니다</h2>
+      <ul class="trust-list">
+        <li><strong>알림장 원본 사진 즉시 파기</strong> — AI 분석에 사용된 이미지는 일정 추출 직후 서버 메모리에서 즉시 파기되며 별도 저장하지 않습니다.</li>
+        <li><strong>가족방 단위 완전 격리 & 10분 1회용 초대 코드</strong> — 데이터베이스 행 수준 보안(RLS)으로 우리 가족 외 타인의 접근을 원천 차단하며, 초대 코드는 10분 후 자동 만료됩니다.</li>
+        <li><strong>언제든 즉시 계정 삭제</strong> — 앱 내 마이(설정) 탭에서 본인 확인 후 계정과 개인 데이터를 즉시 영구 삭제할 수 있습니다.</li>
+      </ul>
+    </section>
+
     <footer>
-      © 2026 IEOO (이어). 문의: ieoo.support@gmail.com
+      <strong>이어(IEOO) 운영팀</strong> · 문의: <a href="mailto:ieoo.support@gmail.com">ieoo.support@gmail.com</a><br />
+      <a href="./privacy.html">개인정보처리방침</a> · © 2026 IEOO. All rights reserved.
     </footer>
-  </main>
+  </div>
 </body>
 </html>

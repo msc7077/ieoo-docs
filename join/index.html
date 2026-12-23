@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>이어(IEOO) 가족 초대</title>
+  <meta name="description" content="함께 챙기는 우리 아이 일정·준비물 공유 캘린더 이어(IEOO) 가족방에 합류해 보세요." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --text: #0f172a;
+      --sub: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.35;
+    }
+    .desc {
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--sub);
+    }
+    .code-box {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 12px;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+    .code-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+    .code-value {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--primary);
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .toast {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .hint {
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--sub);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">이어(IEOO) 가족 초대</span>
+    <h1 id="headline">우리 가족방에 초대해요</h1>
+    <p class="desc">
+      앱이 설치되어 있으면 바로 열리고,<br />
+      처음이라면 설치 후 로그인하면 코드를 바로 붙여넣을 수 있어요.
+    </p>
+
+    <div class="code-box" id="codeBox" role="button" tabindex="0" aria-label="초대 코드 복사">
+      <div class="code-label">1회용 초대 코드 (24시간 유효 · 탭해서 복사)</div>
+      <div class="code-value" id="codeText">----</div>
+    </div>
+
+    <button class="btn btn-primary" id="openAppBtn" type="button">
+      이어(IEOO) 앱에서 바로 열기
+    </button>
+    <button class="btn btn-secondary" id="installBtn" type="button">
+      코드 복사하고 앱 설치하기
+    </button>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <p class="hint">
+      카카오톡 인앱 브라우저에서 앱이 바로 열리지 않으면<br />
+      [코드 복사하고 앱 설치하기]를 눌러 진행해 주세요.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.msc.ieoo";
+      const APP_STORE_URL = ""; // iOS 출시 후 https://apps.apple.com/app/id... 등록
+
+      const params = new URLSearchParams(window.location.search);
+      const rawCode = (params.get("code") || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8);
+      const formattedCode = rawCode.length === 8
+        ? rawCode.slice(0, 4) + "-" + rawCode.slice(4)
+        : rawCode;
+
+      const familyName = (params.get("family") || "").trim().slice(0, 20);
+      if (familyName) {
+        document.getElementById("headline").textContent = familyName + " 방에 초대해요";
+      }
+
+      const codeTextEl = document.getElementById("codeText");
+      const toastEl = document.getElementById("toast");
+      codeTextEl.textContent = formattedCode || "코드 없음";
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+      }
+
+      async function copyCode() {
+        if (!rawCode) return false;
+        try {
+          await navigator.clipboard.writeText(formattedCode);
+          showToast("초대 코드 " + formattedCode + " 복사 완료!");
+          return true;
+        } catch (_) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = formattedCode;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("초대 코드 " + formattedCode + " 복사 완료!");
+            return true;
+          } catch (_) {
+            showToast("위 코드를 길게 눌러 복사해 주세요.");
+            return false;
+          }
+        }
+      }
+
+      function getDeepLink() {
+        return rawCode ? "ieoo://join?code=" + encodeURIComponent(rawCode) : "ieoo://join";
+      }
+
+      function getStoreUrl() {
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPhone|iPad|iPod/i.test(ua);
+        if (isIOS && APP_STORE_URL) return APP_STORE_URL;
+        return PLAY_STORE_URL;
+      }
+
+      function openAppWithFallback() {
+        const deepLink = getDeepLink();
+        const isAndroid = /Android/i.test(navigator.userAgent || "");
+        if (isAndroid && rawCode) {
+          // Android Chrome/Kakao에서 앱 미설치 시 자동으로 스토어로 폴백하는 Intent URI
+          const intentUrl =
+            "intent://join?code=" + encodeURIComponent(rawCode) +
+            "#Intent;scheme=ieoo;package=com.msc.ieoo;" +
+            "S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE_URL) + ";end";
+          window.location.href = intentUrl;
+          return;
+        }
+        window.location.href = deepLink;
+      }
+
+      document.getElementById("codeBox").addEventListener("click", copyCode);
+      document.getElementById("openAppBtn").addEventListener("click", async function () {
+        await copyCode();
+        openAppWithFallback();
+      });
+      document.getElementById("installBtn").addEventListener("click", async function () {
+        await copyCode();
+        setTimeout(function () {
+          window.location.href = getStoreUrl();
+        }, 250);
+      });
+
+      // 페이지 진입 시 1회 자동 앱 열기 시도 (앱이 설치되어 있으면 즉시 실행)
+      if (rawCode) {
+        setTimeout(function () {
+          window.location.href = getDeepLink();
+        }, 350);
+      }
+    })();
+  </script>
+</body>
+</html>

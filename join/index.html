@@ -3,146 +3,316 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>이어(IEOO) 가족 초대</title>
-  <meta name="description" content="함께 챙기는 우리 아이 일정·준비물 공유 캘린더 이어(IEOO) 가족방에 합류해 보세요." />
+  <title>ieoo · 가족방 초대</title>
+  <meta name="description" content="우리 아이 일정·시간표·준비물을 함께 챙기는 가족 공유 캘린더, 이어(IEOO)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="이어(IEOO) 가족방에 초대해요" />
+  <meta property="og:description" content="우리 아이 일정·시간표·준비물을 함께 챙기는 가족 공유 캘린더" />
+  <meta name="theme-color" content="#ffffff" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --primary: #4f46e5;
-      --primary-soft: #eef2ff;
-      --text: #0f172a;
-      --sub: #64748b;
-      --border: #e2e8f0;
+      --bg: #ffffff;
+      --surface-subtle: #f8f8fa;
+      --ink: #111111;
+      --ink-secondary: #71717a;
+      --ink-tertiary: #a1a1aa;
+      --accent: #2563eb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --border: #e4e4e7;
+      --divider: #f0f0f2;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .app-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px 24px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      text-align: center;
-    }
-    .badge {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 800;
-      letter-spacing: -0.2px;
-      margin-bottom: 14px;
+      letter-spacing: -0.6px;
+      flex-shrink: 0;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      line-height: 1.35;
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
-    .desc {
-      margin: 0 0 20px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--sub);
-    }
-    .code-box {
-      background: #f8fafc;
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 16px 12px;
-      margin-bottom: 18px;
-      cursor: pointer;
-    }
-    .code-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--sub);
-      margin-bottom: 6px;
-    }
-    .code-value {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: var(--primary);
-    }
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 16px;
+
+    .brand-name {
       font-size: 15px;
       font-weight: 800;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
+      letter-spacing: -0.3px;
+      color: var(--ink);
     }
-    .btn:active { opacity: 0.85; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .lead {
+      margin: 0 0 26px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+
+    .code-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      margin-bottom: 20px;
+    }
+
+    .code-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 10px;
     }
-    .btn-secondary {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .toast {
-      margin-top: 12px;
-      min-height: 20px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .hint {
-      margin-top: 14px;
+
+    .code-label {
       font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .code-valid {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.1;
+      user-select: all;
+    }
+
+    .copy-pill {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-pill:active {
+      background: var(--divider);
+    }
+
+    .copy-pill.copied {
+      background: var(--success-bg);
+      border-color: #a7f3d0;
+      color: var(--success);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      opacity: 0.82;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .status {
+      margin-top: 14px;
+      min-height: 19px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--divider);
+      margin: 22px 0 16px;
+    }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
       line-height: 1.5;
-      color: var(--sub);
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+
+    .step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">이어(IEOO) 가족 초대</span>
+  <main class="wrap">
+    <header class="brand">
+      <div class="app-mark" aria-hidden="true">ieoo</div>
+      <div class="brand-meta">
+        <span class="brand-name">이어(IEOO)</span>
+        <span class="brand-sub">가족·육아 공유 캘린더</span>
+      </div>
+    </header>
+
     <h1 id="headline">우리 가족방에 초대해요</h1>
-    <p class="desc">
-      앱이 설치되어 있으면 바로 열리고,<br />
-      처음이라면 설치 후 로그인하면 코드를 바로 붙여넣을 수 있어요.
+    <p class="lead">
+      아이 일정과 시간표, 준비물까지<br />
+      가족이 함께 챙길 수 있도록 연결해 드려요.
     </p>
 
-    <div class="code-box" id="codeBox" role="button" tabindex="0" aria-label="초대 코드 복사">
-      <div class="code-label">1회용 초대 코드 (24시간 유효 · 탭해서 복사)</div>
-      <div class="code-value" id="codeText">----</div>
+    <section class="code-card" aria-label="가족방 초대 코드">
+      <div class="code-top">
+        <span class="code-label">초대 코드</span>
+        <span class="code-valid">24시간 유효 · 1회용</span>
+      </div>
+      <div class="code-row">
+        <div class="code-value" id="codeText">----</div>
+        <button class="copy-pill" id="copyBtn" type="button">복사</button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="openAppBtn" type="button">
+        이어(IEOO) 앱 열기
+      </button>
+      <button class="btn btn-secondary" id="installBtn" type="button">
+        코드 복사하고 앱 설치하기
+      </button>
     </div>
 
-    <button class="btn btn-primary" id="openAppBtn" type="button">
-      이어(IEOO) 앱에서 바로 열기
-    </button>
-    <button class="btn btn-secondary" id="installBtn" type="button">
-      코드 복사하고 앱 설치하기
-    </button>
+    <div class="status" id="toast" aria-live="polite"></div>
 
-    <div class="toast" id="toast" aria-live="polite"></div>
-    <p class="hint">
-      카카오톡 인앱 브라우저에서 앱이 바로 열리지 않으면<br />
-      [코드 복사하고 앱 설치하기]를 눌러 진행해 주세요.
-    </p>
+    <div class="divider"></div>
+    <ol class="steps">
+      <li>
+        <span class="step-num">1</span>
+        <span>앱이 이미 설치되어 있다면 <strong>이어(IEOO) 앱 열기</strong>를 눌러 바로 합류하세요.</span>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <span>처음이거나 카톡 안에서 열리지 않으면 <strong>코드 복사하고 앱 설치하기</strong> 후 로그인해 붙여넣어 주세요.</span>
+      </li>
+    </ol>
   </main>
 
   <script>
@@ -158,22 +328,36 @@
 
       const familyName = (params.get("family") || "").trim().slice(0, 20);
       if (familyName) {
-        document.getElementById("headline").textContent = familyName + " 방에 초대해요";
+        document.getElementById("headline").textContent = familyName + "에 초대해요";
       }
 
       const codeTextEl = document.getElementById("codeText");
+      const copyBtnEl = document.getElementById("copyBtn");
       const toastEl = document.getElementById("toast");
       codeTextEl.textContent = formattedCode || "코드 없음";
+      if (!rawCode) {
+        copyBtnEl.style.display = "none";
+      }
 
       function showToast(msg) {
         toastEl.textContent = msg;
+      }
+
+      function markCopied() {
+        copyBtnEl.textContent = "복사됨 ✓";
+        copyBtnEl.classList.add("copied");
+        setTimeout(function () {
+          copyBtnEl.textContent = "복사";
+          copyBtnEl.classList.remove("copied");
+        }, 2000);
       }
 
       async function copyCode() {
         if (!rawCode) return false;
         try {
           await navigator.clipboard.writeText(formattedCode);
-          showToast("초대 코드 " + formattedCode + " 복사 완료!");
+          markCopied();
+          showToast("초대 코드 " + formattedCode + "가 복사되었어요.");
           return true;
         } catch (_) {
           try {
@@ -186,7 +370,8 @@
             ta.select();
             document.execCommand("copy");
             document.body.removeChild(ta);
-            showToast("초대 코드 " + formattedCode + " 복사 완료!");
+            markCopied();
+            showToast("초대 코드 " + formattedCode + "가 복사되었어요.");
             return true;
           } catch (_) {
             showToast("위 코드를 길게 눌러 복사해 주세요.");
@@ -210,7 +395,6 @@
         const deepLink = getDeepLink();
         const isAndroid = /Android/i.test(navigator.userAgent || "");
         if (isAndroid && rawCode) {
-          // Android Chrome/Kakao에서 앱 미설치 시 자동으로 스토어로 폴백하는 Intent URI
           const intentUrl =
             "intent://join?code=" + encodeURIComponent(rawCode) +
             "#Intent;scheme=ieoo;package=com.msc.ieoo;" +
@@ -221,7 +405,7 @@
         window.location.href = deepLink;
       }
 
-      document.getElementById("codeBox").addEventListener("click", copyCode);
+      copyBtnEl.addEventListener("click", copyCode);
       document.getElementById("openAppBtn").addEventListener("click", async function () {
         await copyCode();
         openAppWithFallback();
